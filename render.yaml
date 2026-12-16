@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: pna-food-project
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
