@@ -11,7 +11,7 @@ window.PNA_CONFIG = {
   slogan: 'Vos envies, livrées à toute heure !',
   email: 'pnafoodproject@gmail.com',
   telephone: '07 79 82 41 86',
-  instagram: 'pnafoodproject',
+  instagram: 'pna_foodproject',
   // Lien vers la fiche Google de l'entreprise (utilisé pour les avis).
   google: 'https://www.google.com/search?q=PnAFoodProject',
 
