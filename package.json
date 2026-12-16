@@ -1,0 +1,13 @@
+{
+  "name": "pna-food-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine de PNA Food Project : contact, Instagram et commande de produits par email.",
+  "scripts": {
+    "start": "node server.js",
+    "browserless:example": "node --env-file-if-exists=.env scripts/browserless-example.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "26.2.0"
+  }
+}

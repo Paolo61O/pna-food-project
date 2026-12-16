@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service IUT – Proposez vos idées de produits – PNA Food Project</title>
+  <meta name="description" content="Le service IUT de PNA Food Project : proposez les produits que vous aimeriez trouver (Kinder, Mars, Coca, Orangina, Ice Tea…) et suivez les nouveautés.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="PNA Food Project – Accueil">
+        <span class="brand-mark">PNA</span>
+        <span class="brand-text">Food<em>Project</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="commande.html">Commander</a>
+        <a href="service-iut.html" aria-current="page">Service IUT</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="infos-pratiques.html">Infos pratiques</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-small btn-primary" href="commande.html">Commander en ligne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Service IUT</span>
+        <h1>Le service IUT de PNA Food Project</h1>
+        <p>Un service spécial créé au sein de notre IUT pour répondre aux besoins des étudiants. C’est vous qui choisissez ce que nous proposons : donnez votre idée de produit !</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container contact-layout">
+        <div class="contact-cards">
+          <div class="info-note">
+            <strong>C’est quoi le service IUT ?</strong>
+            PNA Food Project est un service spécial créé au sein de notre IUT par deux jeunes entrepreneurs. Notre but : répondre aux besoins des étudiants, avec des boissons fraîches et des snacks livrés à domicile à Mont-de-Marsan, 24 h/24.
+          </div>
+
+          <div class="info-note">
+            <strong>Une idée de produit ?</strong>
+            Un Kinder, un Mars, un Coca, un Orangina, un Ice Tea… Écrivez le nom du produit que vous aimeriez trouver dans la sélection. Nous lisons chaque proposition.
+            <div class="idea-chips" aria-label="Exemples d’idées de produits">
+              <span class="idea-chip">Kinder</span>
+              <span class="idea-chip">Mars</span>
+              <span class="idea-chip">Coca</span>
+              <span class="idea-chip">Orangina</span>
+              <span class="idea-chip">Ice Tea</span>
+              <span class="idea-chip">Et toutes vos idées !</span>
+            </div>
+          </div>
+
+          <div class="info-note">
+            <strong>Et ensuite ?</strong>
+            Selon le nombre de demandes et la disponibilité des produits, nous ajoutons les idées retenues à la page Commander. Suivez nos nouveautés sur Instagram.
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="idee-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="idee-prenom">Prénom ou surnom <span class="req">*</span></label>
+                <input type="text" id="idee-prenom" name="prenom" autocomplete="given-name" placeholder="Votre prénom" required>
+              </div>
+              <div class="field">
+                <label for="idee-email">Email <span class="req">*</span></label>
+                <input type="email" id="idee-email" name="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+              </div>
+              <div class="field field-full">
+                <label for="idee-categorie">Catégorie <span class="optional">(facultatif)</span></label>
+                <select id="idee-categorie" name="categorie">
+                  <option value="">Choisir une catégorie</option>
+                  <option value="Boisson">Boisson</option>
+                  <option value="Snack / confiserie">Snack / confiserie</option>
+                  <option value="Produit alimentaire">Produit alimentaire</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="idee-message">Votre idée de produit <span class="req">*</span></label>
+                <textarea id="idee-message" name="idee" placeholder="Ex. : Kinder Bueno, Mars, Coca Cherry, Orangina, Ice Tea pêche…" required></textarea>
+              </div>
+            </div>
+
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;">
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Envoyer mon idée</button>
+              <span class="form-legal">Votre idée arrive directement dans notre boîte email.</span>
+            </div>
+            <div class="form-status" id="idee-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Comment ça marche ?</h2>
+          <p>Trois étapes, et la sélection évolue avec vous.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>Vous proposez une idée</h3>
+            <p>Remplissez le formulaire avec le nom du produit que vous aimeriez trouver.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>Nous lisons chaque idée</h3>
+            <p>Votre proposition nous arrive directement par email, avec vos coordonnées.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>Nous adaptons la sélection</h3>
+            <p>Selon les demandes et les fournisseurs, nous ajoutons les produits à la page Commander.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="insta-band">
+          <div>
+            <h2>Suivez les nouveautés du service IUT</h2>
+            <p>Nouveaux produits, offres pour les étudiants et coulisses : retrouvez-nous sur <span class="insta-handle" data-insta-handle>@pnafoodproject</span>.</p>
+          </div>
+          <a class="btn btn-light" href="#" data-insta-link>Voir notre Instagram →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="PNA Food Project – Accueil">
+          <span class="brand-mark">PNA</span>
+          <span class="brand-text">Food<em>Project</em></span>
+        </a>
+        <p>Boissons fraîches, snacks et produits alimentaires livrés à domicile à Mont-de-Marsan, 24 h/24 et 7 j/7.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="commande.html">Commander</a>
+          <a href="service-iut.html">Service IUT</a>
+          <a href="a-propos.html">À propos</a>
+          <a href="infos-pratiques.html">Infos pratiques</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h3>Nous joindre</h3>
+        <div class="footer-links">
+          <a href="mailto:pnafoodproject@gmail.com" data-email-link data-email-text>pnafoodproject@gmail.com</a>
+          <a href="tel:0779824186" data-phone-link>07 79 82 41 86</a>
+          <a href="#" data-insta-link>Instagram <span data-insta-handle>@pnafoodproject</span></a>
+          <a href="#" data-google-link>Notre fiche Google</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-newsletter">
+      <div>
+        <h3>Newsletter</h3>
+        <p>Recevez nos nouveautés, nos offres et nos arrivages.</p>
+      </div>
+      <form id="newsletter-form" class="newsletter-form" novalidate>
+        <input type="email" id="newsletter-email" name="email" placeholder="Votre email" autocomplete="email" aria-label="Votre adresse email" required>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;">
+        <button type="submit" class="btn btn-light btn-small">S’inscrire</button>
+        <div class="form-status" id="newsletter-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span data-site-name>PNA Food Project</span>. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/idee.js"></script>
+</body>
+</html>

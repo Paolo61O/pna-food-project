@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commander en ligne – PNA Food Project</title>
+  <meta name="description" content="Composez votre commande PNA Food Project en ligne : choisissez vos produits, indiquez vos coordonnées et envoyez votre demande.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="PNA Food Project – Accueil">
+        <span class="brand-mark">PNA</span>
+        <span class="brand-text">Food<em>Project</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="commande.html" aria-current="page">Commander</a>
+        <a href="service-iut.html">Service IUT</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="infos-pratiques.html">Infos pratiques</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-small btn-primary" href="commande.html">Commander en ligne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Commande en ligne</span>
+        <h1>Composez votre commande</h1>
+        <p>Choisissez vos produits, indiquez vos coordonnées et votre adresse, puis envoyez votre demande. Elle nous arrive directement par email. Nous vous contactons pour confirmer la livraison.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="order-layout">
+          <div id="order-main">
+            <div class="order-block">
+              <h2>1. Choisissez vos produits</h2>
+              <p class="hint">Utilisez les boutons + et − pour définir les quantités.</p>
+              <div class="product-grid" id="product-grid"></div>
+              <noscript>
+                <p class="hint" style="margin-top: 1rem;">Activez JavaScript dans votre navigateur pour sélectionner des produits, ou écrivez-nous à <a href="mailto:pnafoodproject@gmail.com" data-email-link data-email-text>pnafoodproject@gmail.com</a>.</p>
+              </noscript>
+            </div>
+
+            <div class="order-block">
+              <h2>2. Vos coordonnées</h2>
+              <p class="hint">Les champs marqués d’un <span class="req">*</span> sont obligatoires.</p>
+              <div class="form-card">
+                <form id="order-form" novalidate>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="prenom">Prénom <span class="req">*</span></label>
+                      <input type="text" id="prenom" name="prenom" autocomplete="given-name" placeholder="Votre prénom" required>
+                    </div>
+                    <div class="field">
+                      <label for="nom">Nom <span class="req">*</span></label>
+                      <input type="text" id="nom" name="nom" autocomplete="family-name" placeholder="Votre nom" required>
+                    </div>
+                    <div class="field">
+                      <label for="telephone">Téléphone <span class="req">*</span></label>
+                      <input type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78" required>
+                    </div>
+                    <div class="field">
+                      <label for="email">Email <span class="req">*</span></label>
+                      <input type="email" id="email" name="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+                    </div>
+                    <div class="field field-full">
+                      <span class="field-label">Mode de réception</span>
+                      <div class="mode-options" style="grid-template-columns: 1fr;">
+                        <label class="mode-option">
+                          <input type="radio" name="mode" value="livraison" checked>
+                          <span>🛵 Livraison à domicile uniquement</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="field field-full" id="adresse-field">
+                      <label for="adresse">Adresse de livraison <span class="req">*</span></label>
+                      <input type="text" id="adresse" name="adresse" autocomplete="street-address" placeholder="Numéro, rue, code postal, ville" required>
+                    </div>
+                    <div class="field field-full">
+                      <label for="note">Message ou précisions <span class="optional">(facultatif)</span></label>
+                      <textarea id="note" name="note" placeholder="Horaire souhaité, code d’accès, étage, allergies, livraison sans contact…"></textarea>
+                    </div>
+                  </div>
+
+                  <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;">
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Envoyer ma commande</button>
+                    <span class="form-legal">Le paiement se fait à la livraison.</span>
+                  </div>
+                  <div class="form-status" id="order-status" role="status" aria-live="polite"></div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <aside class="order-summary" id="order-aside" aria-label="Récapitulatif de la commande">
+            <h2>Votre commande</h2>
+            <ul class="summary-items" id="summary-items">
+              <li class="summary-empty">Aucun produit sélectionné pour le moment.</li>
+            </ul>
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="summary-total">0,00 €</strong>
+            </div>
+            <p class="summary-note">Le paiement se fait à la livraison. Nous confirmons chaque commande par téléphone ou email avant de la préparer. Livraison à domicile uniquement, à Mont-de-Marsan.</p>
+          </aside>
+        </div>
+
+        <div class="success-panel" id="order-success" hidden>
+          <div class="success-ic" aria-hidden="true">✓</div>
+          <h2>Demande de commande envoyée !</h2>
+          <div id="order-success-details"></div>
+          <button type="button" class="btn btn-outline" id="order-restart">Passer une nouvelle commande</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="PNA Food Project – Accueil">
+          <span class="brand-mark">PNA</span>
+          <span class="brand-text">Food<em>Project</em></span>
+        </a>
+        <p>Boissons fraîches, snacks et produits alimentaires livrés à domicile à Mont-de-Marsan, 24 h/24 et 7 j/7.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="commande.html">Commander</a>
+          <a href="service-iut.html">Service IUT</a>
+          <a href="a-propos.html">À propos</a>
+          <a href="infos-pratiques.html">Infos pratiques</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h3>Nous joindre</h3>
+        <div class="footer-links">
+          <a href="mailto:pnafoodproject@gmail.com" data-email-link data-email-text>pnafoodproject@gmail.com</a>
+          <a href="tel:0779824186" data-phone-link>07 79 82 41 86</a>
+          <a href="#" data-insta-link>Instagram <span data-insta-handle>@pnafoodproject</span></a>
+          <a href="#" data-google-link>Notre fiche Google</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-newsletter">
+      <div>
+        <h3>Newsletter</h3>
+        <p>Recevez nos nouveautés, nos offres et nos arrivages.</p>
+      </div>
+      <form id="newsletter-form" class="newsletter-form" novalidate>
+        <input type="email" id="newsletter-email" name="email" placeholder="Votre email" autocomplete="email" aria-label="Votre adresse email" required>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;">
+        <button type="submit" class="btn btn-light btn-small">S’inscrire</button>
+        <div class="form-status" id="newsletter-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> <span data-site-name>PNA Food Project</span>. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/commande.js"></script>
+</body>
+</html>
